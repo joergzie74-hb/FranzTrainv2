@@ -1,1 +1,304 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#244a78">
+<title>FranzTrain</title>
+<style>
+:root{--blue:#244a78;--blue2:#2f6aa8;--bg:#f2f4f8;--card:#fff;--txt:#1e293b;--mut:#64748b;--line:#dde3ec;
+--ok:#15803d;--okbg:#dcfce7;--near:#a16207;--nearbg:#fef3c7;--bad:#b91c1c;--badbg:#fee2e2;--acc:#3730a3;--accbg:#e0e7ff}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;font-family:system-ui,-apple-system,Roboto,Arial,sans-serif;background:var(--bg);color:var(--txt);font-size:16px}
+header{position:sticky;top:0;z-index:5;background:var(--blue);color:#fff;padding:10px 12px 0}
+.top{display:flex;align-items:center;gap:10px;max-width:760px;margin:auto}
+.top h1{font-size:18px;margin:0;flex:none}
+.top select{flex:1;min-width:0;background:#ffffff1f;color:#fff;border:1px solid #ffffff40;border-radius:8px;padding:8px;font-size:15px}
+.top select option{color:#000}
+nav{display:flex;max-width:760px;margin:6px auto 0}
+nav button{flex:1;background:none;border:0;color:#ffffffb0;padding:10px 0 9px;font-size:15px;border-bottom:3px solid transparent}
+nav button.on{color:#fff;border-color:#fff;font-weight:600}
+main{max-width:760px;margin:auto;padding:12px 12px 80px}
+.card{background:var(--card);border-radius:12px;padding:14px;margin-bottom:12px;box-shadow:0 1px 3px #0000000f}
+.btn{border:0;border-radius:10px;padding:12px 14px;font-size:15px;background:var(--blue2);color:#fff;cursor:pointer}
+.btn:disabled{opacity:.4}
+.btn.ghost{background:#e8edf4;color:var(--txt)}
+.btn.green{background:var(--ok)}
+.btn.rec{background:var(--bad)}
+.btn.wide{width:100%;font-size:17px;padding:14px}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+.row>.btn{flex:1}
+.seg{display:flex;background:#e8edf4;border-radius:10px;padding:3px;gap:3px;margin-bottom:8px}
+.seg button{flex:1;border:0;background:none;padding:9px 2px;border-radius:8px;font-size:14px;color:var(--mut)}
+.seg button.on{background:#fff;color:var(--blue);font-weight:600;box-shadow:0 1px 2px #0002}
+.muted{color:var(--mut);font-size:13px}
+.head{display:flex;justify-content:space-between;align-items:center}
+.star{background:none;border:0;font-size:24px;color:#d97706;padding:0 4px}
+.progress{height:6px;background:#e4e9f0;border-radius:6px;overflow:hidden;margin:8px 0}
+.bar{height:100%;background:var(--ok);transition:.2s}
+.sentence{font-size:21px;line-height:1.5;font-weight:600;color:var(--blue);margin:10px 0}
+.de{font-size:19px;line-height:1.5;margin:10px 0;color:var(--txt)}
+details{background:var(--bg);border-radius:8px;padding:8px 10px;margin:6px 0}
+summary{color:var(--mut);font-size:14px}
+textarea,input[type=text]{width:100%;padding:11px;border:1px solid var(--line);border-radius:8px;font-size:17px;font-family:inherit}
+textarea{min-height:80px}
+#live{min-height:20px;margin:8px 0;color:var(--mut);font-style:italic}
+.w{display:inline-block;margin:2px;padding:3px 6px;border-radius:5px;font-size:17px;line-height:1.3;text-align:center}
+.w small{display:block;font-size:11px;opacity:.85}
+.ok{background:var(--okbg);color:var(--ok)}
+.near{background:var(--nearbg);color:var(--near)}
+.miss{background:var(--badbg);color:var(--bad)}
+.acc{background:var(--accbg);color:var(--acc)}
+.score{font-size:26px;font-weight:700;margin:6px 0}
+.legend{font-size:12px;color:var(--mut);margin-top:6px}
+.legend span{display:inline-block;padding:1px 5px;border-radius:4px;margin-right:3px}
+.gaps{font-size:19px;line-height:2.2}
+.gaps input{font-size:17px;padding:3px 5px;border:0;border-bottom:2px solid var(--blue2);background:#eef3fa;border-radius:4px 4px 0 0;text-align:center;font-family:inherit}
+.gaps input.ok{border-color:var(--ok)}.gaps input.acc{border-color:var(--acc)}.gaps input.miss{border-color:var(--bad)}
+.read h3{margin:16px 0 4px;color:var(--blue);font-size:16px}
+.read .s{cursor:pointer;padding:1px 2px;border-radius:4px;line-height:1.8;font-size:18px}
+.read .s.hl{background:#fde68a}
+.read .s.h1{border-bottom:2px solid var(--bad)}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.tile{background:var(--bg);border-radius:10px;padding:10px;text-align:center}
+.tile b{display:block;font-size:22px;color:var(--blue)}
+.tile span{font-size:12px;color:var(--mut)}
+.srow{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--line);cursor:pointer}
+.srow:last-child{border:0}
+.dot{flex:none;width:12px;height:12px;border-radius:50%;margin-top:5px;background:#cbd5e1}
+.srow .t{flex:1}
+.srow .m{font-size:12px;color:var(--mut)}
+label{font-weight:600;font-size:14px;display:block;margin:10px 0 4px}
+#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:#1e293b;color:#fff;padding:10px 16px;border-radius:10px;font-size:14px;opacity:0;transition:.25s;pointer-events:none;max-width:90%;z-index:9}
+#toast.show{opacity:1}
+</style>
+</head>
+<body>
+<header>
+ <div class="top"><h1>🇫🇷 FranzTrain</h1><select id="textSel"></select></div>
+ <nav id="nav">
+  <button data-v="read">Lesen</button><button data-v="practice">Üben</button><button data-v="stats">Statistik</button><button data-v="import">Texte</button>
+ </nav>
+</header>
+<main id="main"></main>
+<div id="toast"></div>
 
+<script>
+/* ---------- Daten ---------- */
+const BUILTIN={weekend:{name:"Mon week-end (Beispiel)",
+fr:`Vendredi
+
+Vendredi, après l'école, je suis rentré chez moi. D'abord, j'ai joué deux heures aux jeux vidéo. Je me suis senti fatigué. Ensuite, je me suis reposé. J'ai passé une soirée tranquille à la maison. J'ai été content et je suis bien détendu.
+
+Samedi
+
+Samedi, j'ai passé une journée très intéressante. Le matin, j'ai joué un match de football. Nous avons gagné 3 à 2. J'ai été très heureux de cette victoire. J'ai beaucoup aimé le match. Après le match, j'ai mangé une pizza. J'ai adoré la pizza.
+
+Dimanche
+
+Dimanche, j'ai passé du temps à la maison. D'abord, j'ai fait du basket. Ensuite, j'ai écouté de la musique. J'ai aussi passé une journée très agréable et je me suis bien amusé.
+
+Conclusion
+
+Pour conclure, j'ai passé un excellent week-end parce que j'ai fait beaucoup de choses amusantes. J'ai joué au football, j'ai gagné un match et j'ai écouté de la musique. En plus, j'ai pu me reposer. J'ai adoré mon week-end !`,
+de:`Freitag
+
+Am Freitag bin ich nach der Schule nach Hause gegangen. Zuerst habe ich zwei Stunden Videospiele gespielt. Ich habe mich müde gefühlt. Danach habe ich mich ausgeruht. Ich habe einen ruhigen Abend zu Hause verbracht. Ich war zufrieden und habe mich gut entspannt.
+
+Samstag
+
+Am Samstag habe ich einen sehr interessanten Tag verbracht. Am Morgen habe ich ein Fußballspiel gespielt. Wir haben 3:2 gewonnen. Ich habe mich sehr über diesen Sieg gefreut. Das Spiel hat mir sehr gut gefallen. Nach dem Spiel habe ich eine Pizza gegessen. Die Pizza hat mir sehr gut geschmeckt.
+
+Sonntag
+
+Am Sonntag habe ich Zeit zu Hause verbracht. Zuerst habe ich Basketball gespielt. Danach habe ich Musik gehört. Ich hatte außerdem einen sehr schönen Tag und habe mich gut amüsiert.
+
+Fazit
+
+Zusammenfassend hatte ich ein tolles Wochenende, weil ich viele schöne Dinge gemacht habe. Ich habe Fußball gespielt, ein Spiel gewonnen und Musik gehört. Außerdem konnte ich mich ausruhen. Mein Wochenende hat mir sehr gut gefallen!`}};
+
+const LS="franztrain_v2";
+let store={texts:{},stats:{},days:{},cur:"weekend"};
+try{const s=JSON.parse(localStorage.getItem(LS));if(s)store=Object.assign(store,s)}catch(e){}
+function save(){try{localStorage.setItem(LS,JSON.stringify(store))}catch(e){}}
+const allTexts=()=>Object.assign({},BUILTIN,store.texts);
+
+/* ---------- Hilfen ---------- */
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const today=()=>new Date().toLocaleDateString("sv");
+let toastT;
+function toast(m){const t=$("toast");t.textContent=m;t.classList.add("show");clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove("show"),2600)}
+
+function parse(text){
+ const items=[];
+ (text||"").replace(/\r/g,"").split("\n").forEach(line=>{
+  line=line.trim();if(!line)return;
+  if(!/[.!?…:;]["»”)\s]*$/.test(line)&&line.split(/\s+/).length<=5){items.push({h:line});return}
+  (line.match(/[^.!?…]+(?:[.!?…]+["»”)]*)|[^.!?…]+$/g)||[line]).forEach(p=>{p=p.trim();if(p&&/[\p{L}\p{N}]/u.test(p))items.push({s:p})});
+ });
+ return items;
+}
+
+/* ---------- Vergleich ---------- */
+const NUM={deux:"2",trois:"3",quatre:"4",cinq:"5",six:"6",sept:"7",huit:"8",neuf:"9",dix:"10",onze:"11",douze:"12",treize:"13",quatorze:"14",quinze:"15",seize:"16",vingt:"20",trente:"30",quarante:"40",cinquante:"50",cent:"100",mille:"1000"};
+function key(w,strict){
+ let k=w.toLowerCase().replace(/[’`´]/g,"'");
+ if(!strict)k=k.normalize("NFD").replace(/[̀-ͯ]/g,"");
+ k=k.replace(/[^\p{L}\p{N}']/gu,"").replace(/^'+|'+$/g,"");
+ return NUM[k.normalize("NFD").replace(/[̀-ͯ]/g,"")]||k;
+}
+function words(s){
+ const out=[];
+ String(s).split(/\s+/).filter(Boolean).forEach(t=>{const k=key(t);if(!k){if(out.length)out[out.length-1].d+=" "+t;return}out.push({d:t,k})});
+ return out;
+}
+function lev(a,b){const m=a.length,n=b.length;if(!m||!n)return Math.max(m,n);let p=[...Array(n+1).keys()];
+ for(let i=1;i<=m;i++){const c=[i];for(let j=1;j<=n;j++)c[j]=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(a[i-1]===b[j-1]?0:1));p=c}return p[n]}
+const W=(a,b)=>a===b?3:(a.length>=3&&b.length>=3&&1-lev(a,b)/Math.max(a.length,b.length)>=.7?1:0);
+function align(A,B){
+ const m=A.length,n=B.length,dp=Array.from({length:m+1},()=>Array(n+1).fill(0));
+ for(let i=1;i<=m;i++)for(let j=1;j<=n;j++){const w=W(A[i-1],B[j-1]);dp[i][j]=Math.max(dp[i-1][j],dp[i][j-1],w?dp[i-1][j-1]+w:-1)}
+ const pairs=Array(m).fill(-1);let i=m,j=n;
+ while(i>0&&j>0){const w=W(A[i-1],B[j-1]);
+  if(w&&dp[i][j]===dp[i-1][j-1]+w){pairs[i-1]=j-1;i--;j--}else if(dp[i][j]===dp[i-1][j])i--;else j--}
+ return pairs;
+}
+function compare(ref,input,strict){
+ const R=words(ref),I=words(input),pairs=align(R.map(w=>w.k),I.map(w=>w.k)),used=new Set();let pts=0;
+ const res=R.map((w,i)=>{const j=pairs[i];if(j<0)return{...w,s:"miss"};used.add(j);const h=I[j];
+  if(w.k===h.k){if(strict&&key(w.d,true)!==key(h.d,true)){pts+=.8;return{...w,s:"acc",h:h.d}}pts+=1;return{...w,s:"ok"}}
+  pts+=.5;return{...w,s:"near",h:h.d}});
+ return{res,extra:I.filter((_,j)=>!used.has(j)).map(w=>w.d),score:R.length?Math.round(pts/R.length*100):0};
+}
+function scoreMsg(s){return s>=95?"Perfekt! 🎉":s>=80?"Sehr gut!":s>=60?"Gut – noch etwas üben.":"Noch einmal versuchen."}
+function resultHTML(c,heard,strict){
+ let h="";
+ if(heard!=null)h+=`<p class="muted">Erkannt / eingegeben:</p><p>${esc(heard)}</p>`;
+ h+=`<div class="score">${c.score} % <span class="muted" style="font-size:15px;font-weight:400">${scoreMsg(c.score)}</span></div><div>`;
+ c.res.forEach(w=>{h+=`<span class="w ${w.s}">${esc(w.d)}${w.h?`<small>${esc(w.h)}</small>`:""}</span>`});
+ h+="</div>";
+ if(c.extra.length)h+=`<p class="muted">Zusätzlich: ${c.extra.map(esc).join(", ")}</p>`;
+ h+=`<div class="legend"><span class="ok">richtig</span><span class="near">ähnlich</span>${strict?'<span class="acc">Akzent</span>':""}<span class="miss">fehlt</span></div>`;
+ return h;
+}
+
+/* ---------- Sprache ---------- */
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+let rec=null,frVoice=null,readToken=0;
+function pickVoice(){const v=speechSynthesis.getVoices();frVoice=v.find(x=>/^fr[-_]FR/i.test(x.lang))||v.find(x=>/^fr/i.test(x.lang))||null}
+if("speechSynthesis"in window){pickVoice();speechSynthesis.onvoiceschanged=pickVoice}
+function speak(text,rate,onend){
+ if(!("speechSynthesis"in window))return toast("Sprachausgabe nicht verfügbar.");
+ if(rec)rec.abort();speechSynthesis.cancel();
+ const u=new SpeechSynthesisUtterance(text);u.lang="fr-FR";if(frVoice)u.voice=frVoice;u.rate=rate||.9;
+ if(onend)u.onend=onend;speechSynthesis.speak(u);
+}
+function setMic(on){const b=$("mic");if(!b)return;b.classList.toggle("rec",on);b.textContent=on?"⏹ Aufnahme beenden":b.dataset.label}
+function listen(onText,onDone){
+ if(!SR)return toast("Spracherkennung nicht verfügbar – bitte Chrome nutzen.");
+ if(rec){rec.stop();return}
+ readToken++;speechSynthesis.cancel();
+ rec=new SR();rec.lang="fr-FR";rec.interimResults=true;rec.continuous=false;rec.maxAlternatives=1;
+ let txt="";
+ rec.onresult=e=>{txt=Array.from(e.results).map(r=>r[0].transcript).join(" ").replace(/\s+/g," ").trim();onText(txt)};
+ rec.onerror=e=>toast({"not-allowed":"Mikrofon nicht erlaubt.","no-speech":"Nichts gehört.","network":"Spracherkennung braucht Internet."}[e.error]||"Fehler: "+e.error);
+ rec.onend=()=>{rec=null;setMic(false);onDone(txt)};
+ try{rec.start();setMic(true);onText("🎙 Ich höre zu …")}catch(e){rec=null;toast("Mikrofon konnte nicht gestartet werden.")}
+}
+
+/* ---------- Zustand ---------- */
+let T,frItems=[],deItems=[],FR=[],DE=[];
+let view="practice",readLang="fr",mode="speak",filter="all",list=[],pos=0,hideText=false,gapSeed=0;
+
+function stOf(i){return(store.stats[store.cur]||{})[FR[i]]}
+function stObj(i){const id=store.cur;store.stats[id]=store.stats[id]||{};return store.stats[id][FR[i]]||(store.stats[id][FR[i]]={n:0,last:0,best:0,star:false})}
+function record(i,score,m){const s=stObj(i);s.n++;s.last=score;s.best=Math.max(s.best,score);s.t=Date.now();s.m=m;const d=today();store.days[d]=(store.days[d]||0)+1;save()}
+const isHard=i=>{const s=stOf(i);return!!s&&(s.star||(s.n>0&&s.last<80))};
+const isNew=i=>{const s=stOf(i);return!s||!s.n};
+function buildList(){list=FR.map((_,i)=>i).filter(i=>filter==="all"||(filter==="hard"?isHard(i):isNew(i)));if(pos>=list.length)pos=0}
+
+function selectText(id){
+ const all=allTexts();if(!all[id])id="weekend";
+ store.cur=id;save();T=all[id];
+ frItems=parse(T.fr);deItems=parse(T.de);
+ FR=frItems.filter(x=>x.s).map(x=>x.s);DE=deItems.filter(x=>x.s).map(x=>x.s);
+ pos=0;buildList();fillSelect();render();
+}
+function fillSelect(){const all=allTexts();$("textSel").innerHTML=Object.keys(all).map(k=>`<option value="${esc(k)}"${k===store.cur?" selected":""}>${esc(all[k].name)}</option>`).join("")}
+
+/* ---------- Ansichten ---------- */
+function render(){
+ readToken++;if(rec)rec.abort();
+ document.querySelectorAll("#nav button").forEach(b=>b.classList.toggle("on",b.dataset.v===view));
+ ({read:renderRead,practice:renderPractice,stats:renderStats,import:renderImport})[view]();
+ window.scrollTo(0,0);
+}
+
+function renderRead(){
+ const its=readLang==="fr"?frItems:deItems;let si=0,h="";
+ its.forEach(x=>{if(x.h)h+=`<h3>${esc(x.h)}</h3>`;else{const i=si++;
+  h+=readLang==="fr"?`<span class="s${isHard(i)?" h1":""}" data-i="${i}">${esc(x.s)}</span> `:esc(x.s)+" "}});
+ $("main").innerHTML=`<div class="card">
+  <div class="seg"><button data-l="fr" class="${readLang==="fr"?"on":""}">🇫🇷 Französisch</button><button data-l="de" class="${readLang==="de"?"on":""}">🇩🇪 Deutsch</button></div>
+  ${readLang==="fr"?`<div class="row"><button class="btn" id="readAll">▶ Ganzen Text vorlesen</button><button class="btn ghost" id="readStop">⏹ Stopp</button></div><p class="muted">Satz antippen = anhören · rot unterstrichen = schwieriger Satz</p>`:""}
+  <div class="read">${h||'<p class="muted">Keine Übersetzung vorhanden.</p>'}</div></div>`;
+ document.querySelectorAll("[data-l]").forEach(b=>b.onclick=()=>{readLang=b.dataset.l;render()});
+ document.querySelectorAll(".read .s").forEach(s=>s.onclick=()=>{readToken++;hl(+s.dataset.i);speak(FR[+s.dataset.i],.85,()=>hl(-1))});
+ if($("readAll")){
+  $("readAll").onclick=()=>{const tok=++readToken;const go=i=>{if(tok!==readToken||i>=FR.length)return hl(-1);hl(i);speak(FR[i],.9,()=>go(i+1))};go(0)};
+  $("readStop").onclick=()=>{readToken++;speechSynthesis.cancel();hl(-1)};
+ }
+}
+function hl(i){document.querySelectorAll(".read .s").forEach(s=>s.classList.toggle("hl",+s.dataset.i===i))}
+
+const MODES={speak:"🎙 Sprechen",dict:"✍️ Diktat",gap:"🧩 Lücken",trans:"🔁 Übersetzen"};
+function renderPractice(){
+ const cnt={all:FR.length,hard:FR.filter((_,i)=>isHard(i)).length,new:FR.filter((_,i)=>isNew(i)).length};
+ let h=`<div class="card"><div class="seg">${Object.entries(MODES).map(([k,v])=>`<button data-m="${k}" class="${mode===k?"on":""}">${v}</button>`).join("")}</div>
+ <div class="seg" style="margin:0">${[["all","Alle"],["hard","Schwierige"],["new","Neue"]].map(([k,v])=>`<button data-f="${k}" class="${filter===k?"on":""}">${v} (${cnt[k]})</button>`).join("")}</div></div>`;
+ if(!FR.length)h+=`<div class="card">Dieser Text hat keinen französischen Teil.</div>`;
+ else if(!list.length)h+=`<div class="card">${filter==="hard"?"Keine schwierigen Sätze – super! 🎉":"Alle Sätze wurden schon geübt. 👍"}</div>`;
+ else{
+  const i=list[pos],s=stOf(i);
+  h+=`<div class="card"><div class="head"><strong>Satz ${pos+1} von ${list.length}</strong>
+   <span><span class="muted">${s&&s.n?`zuletzt ${s.last} % · ${s.n}×`:"neu"}</span><button class="star" id="star" title="Als schwierig markieren">${s&&s.star?"★":"☆"}</button></span></div>
+   <div class="progress"><div class="bar" style="width:${(pos+1)/list.length*100}%"></div></div>
+   <div id="body"></div>
+   <div class="row" style="margin-top:14px"><button class="btn ghost" id="prev" ${pos?"":"disabled"}>← Zurück</button><button class="btn" id="next">${pos<list.length-1?"Weiter →":"Fertig ✓"}</button></div></div>`;
+ }
+ $("main").innerHTML=h;
+ document.querySelectorAll("[data-m]").forEach(b=>b.onclick=()=>{mode=b.dataset.m;render()});
+ document.querySelectorAll("[data-f]").forEach(b=>b.onclick=()=>{filter=b.dataset.f;pos=0;buildList();render()});
+ if(!list.length||!FR.length)return;
+ const i=list[pos];
+ $("star").onclick=()=>{const o=stObj(i);o.star=!o.star;save();$("star").textContent=o.star?"★":"☆"};
+ $("prev").onclick=()=>{pos--;render()};
+ $("next").onclick=()=>{if(pos<list.length-1){pos++;render()}else{toast("🎉 Runde geschafft!");view="stats";render()}};
+ ({speak:bodySpeak,dict:bodyDict,gap:bodyGap,trans:bodyTrans})[mode](i);
+}
+const listenBtns=`<div class="row"><button class="btn ghost" id="play">🔊 Anhören</button><button class="btn ghost" id="slow">🐢 Langsam</button></div>`;
+function bindPlay(i){$("play").onclick=()=>speak(FR[i],.9);$("slow").onclick=()=>speak(FR[i],.6)}
+
+function bodySpeak(i){
+ $("body").innerHTML=`<div class="sentence" id="sent">${hideText?'<span class="muted">Text ausgeblendet – erst anhören, dann nachsprechen.</span>':esc(FR[i])}</div>
+  <div class="row" style="margin:0"><button class="btn ghost" id="hide" style="flex:none;padding:6px 10px;font-size:13px">${hideText?"👁 Text zeigen":"🙈 Text ausblenden"}</button></div>
+  ${DE[i]?`<details><summary>🇩🇪 Übersetzung</summary>${esc(DE[i])}</details>`:""}
+  ${listenBtns}
+  <button class="btn green wide" id="mic" data-label="🎙 Jetzt sprechen">🎙 Jetzt sprechen</button>
+  <div id="live"></div><div id="out"></div>`;
+ bindPlay(i);
+ $("hide").onclick=()=>{hideText=!hideText;bodySpeak(i)};
+ $("mic").onclick=()=>listen(t=>$("live").textContent=t,t=>{
+  if(!t||t.startsWith("🎙")){$("live").textContent="Nichts erkannt – bitte nochmal.";return}
+  $("live").textContent="";const c=compare(FR[i],t,false);record(i,c.score,"speak");
+  $("out").innerHTML=resultHTML(c,t,false)+(hideText?`<p class="sentence" style="font-size:17px">${esc(FR[i])}</p>`:"");refreshHead(i)});
+}
+function bodyDict(i){
+ $("body").innerHTML=`<p class="muted">Hör den Satz an und schreib ihn auf. Akzente zählen.</p>${listenBtns}
+  <textarea id="ans" lang="fr" autocapitalize="off" autocomplete="off" spellcheck="false" placeholder="Hier schreiben …"></textarea>
+  <div class="row"><button class="btn green" id="check">Prüfen</button><button class="btn ghost" id="sol">Lösung</button></div><div id="out"></div>`;
+ bindPlay(i);
+ $("check").onclick=()=>{const t=$("ans").value.trim();if(!t)return toast("Bitte erst etwas schreiben.");
+  const c=compare(FR[i],t,true);record(i,c.score,"dict");$("out").innerHTML=resultHTML(c,null,true)+`<p><b>Lösung:</b> ${esc(FR[i])}</p>`;refreshHead(i)};
+ $("sol").onclick=()=>{$("out").innerHTML=`<
